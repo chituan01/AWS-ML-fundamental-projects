@@ -1,1 +1,3 @@
-# awl-ml-fundamental-projects
+# AWS ML Fundamental projects
+1. CNN-Landmark classfier: Performed data preprocessing, designing and training CNNs, comparing the accuracy of different CNNs, and deploying an app based on the best trained CNN
+2. Capstone project: Used AWS Sagemaker to build an image classification model that can tell bicycles apart from motorcycles. Deployed the model, usng AWS Lambda functions to build supporting services, and AWS Step Functions to compose the model and services into an event-driven application. (These are some lambda functions while most notebooks are implemented directly on AWS SageMaker)

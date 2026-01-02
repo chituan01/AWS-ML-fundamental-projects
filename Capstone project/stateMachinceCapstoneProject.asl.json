@@ -1,0 +1,37 @@
+{
+  "Comment": "A description of my state machine",
+  "StartAt": "Lambda Invoke (serialize)",
+  "States": {
+    "Lambda Invoke (serialize)": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Next": "Lambda Invoke (predict)",
+      "Arguments": {
+        "FunctionName": "arn:aws:lambda:us-east-1:872515268276:function:serializeImageData:$LATEST",
+        "Payload": "{% $states.input %}"
+      },
+      "Output": "{% $states.result.Payload.body %}"
+    },
+    "Lambda Invoke (predict)": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Output": "{% $states.result.Payload %}",
+      "Arguments": {
+        "FunctionName": "arn:aws:lambda:us-east-1:872515268276:function:predict:$LATEST",
+        "Payload": "{% $states.input %}"
+      },
+      "Next": "Lambda Invoke (inference)"
+    },
+    "Lambda Invoke (inference)": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Output": "{% $states.result.Payload.body %}",
+      "Arguments": {
+        "FunctionName": "arn:aws:lambda:us-east-1:872515268276:function:inference:$LATEST",
+        "Payload": "{% $states.input %}"
+      },
+      "End": true
+    }
+  },
+  "QueryLanguage": "JSONata"
+}
